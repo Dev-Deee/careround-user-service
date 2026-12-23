@@ -7,6 +7,7 @@ public record UserResponse (
         String firstName,
         String lastName,
         String photoUrl,
-        String role
+        String role,
+        UUID userId // internal id = JWT sub: the id createdBy, assignedNurseId and authorId carry
 
 ){}

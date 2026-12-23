@@ -73,6 +73,6 @@ public class DirectoryService {
             role = "ADMIN";
         }
         return new DirectoryEntryResponse(user.getId(), user.getPublicId(),
-                (user.getFirstName() + " " + user.getLastName()).trim(), role, grade);
+                (user.getFirstName() + " " + user.getLastName()).trim(), role, grade, user.getId());
     }
 }

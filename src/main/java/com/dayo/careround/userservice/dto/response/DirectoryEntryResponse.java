@@ -9,5 +9,6 @@ public record DirectoryEntryResponse(
         UUID publicId,
         String displayName,
         String role,
-        String grade
+        String grade,
+        UUID userId // same value as id, under the name every staff response uses
 ) {}
