@@ -5,8 +5,8 @@ Staff profiles (doctors, nurses, admins). HTTP 8082, gRPC 9091, DB `careround_us
 - **Kafka in:** `user.registered` (creates the Doctor/Nurse/Admin profile with the same id as the auth account),
   `user.registration_cancelled`.
 - **REST:**
-  - `GET /api/v1/users/{publicId}` → `{publicId, firstName, lastName, photoUrl, role}`.
-  - `GET /api/v1/users/directory?ids=<id,...>` → `[{id, publicId, displayName, role, grade}]`. `ids` are **internal user ids**
+  - `GET /api/v1/users/{publicId}` → `{publicId, firstName, lastName, photoUrl, role, userId}`.
+  - `GET /api/v1/users/directory?ids=<id,...>` → `[{id, publicId, displayName, role, grade, userId}]`. `ids` are **internal user ids**
     (the JWT `sub`, and every staff reference in other services: `createdBy`, `assignedNurseId`, `authorId`, ...). At most 100;
     unknown ids are omitted; malformed → 400. Sorted by last name, first name.
   - `GET /api/v1/users/directory?role=DOCTOR|NURSE&q=<name prefix>&page=0&size=20` → `{items, page, size, total}` (size max 100;
@@ -36,6 +36,7 @@ plain environment variables work too.
 | `DB_PASSWORD` | Postgres password |
 | `JWT_PUBLIC_KEY` | RSA public key used to verify access tokens; same value in every service. PEM on one line, `|` for newlines |
 | `KAFKA_BOOTSTRAP_SERVERS` | Kafka (root docker-compose: careround-kafka) |
+| `USER_GRPC_BIND_ADDRESS` | address the gRPC server (9091) listens on; default `127.0.0.1`, this machine only. The calls carry no login: never publish the port |
 
 ## Run
 

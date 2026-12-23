@@ -24,7 +24,8 @@ public class UserMapper {
                 user.getFirstName(),
                 user.getLastName(),
                 user.getPhotoUrl(),
-                role
+                role,
+                user.getId()
         );
     }
 }
